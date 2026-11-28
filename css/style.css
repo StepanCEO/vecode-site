@@ -377,6 +377,12 @@ canvas, svg { display: block; }
 /* ---------- Процесс ---------- */
 .steps { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
 .steps::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 1px; background: var(--line); }
+/* зелёная линия прогресса: заполняется при прокрутке (js/main.js задаёт --p от 0 до 1) */
+.steps::after { content: ""; position: absolute; top: 5.5px; left: 0; right: 0; height: 2px; background: var(--green); transform: scaleX(var(--p, 0)); transform-origin: left center; pointer-events: none; }
+.step::before { transition: background 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+.step.is-done::before { background: var(--green); border-color: var(--green); }
+/* последний шаг загорается вместе с линией (без JS остаётся зелёным, как раньше) */
+.js .step--final:not(.is-done)::before { background: var(--bg); border-color: var(--fg); box-shadow: none; }
 .step { position: relative; padding-top: 44px; }
 .step::before { content: ""; position: absolute; top: 0; left: 0; width: 13px; height: 13px; border: 1.5px solid var(--fg); border-radius: 50%; background: var(--bg); }
 .step--final::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 6px rgba(26, 135, 84, 0.16); }
@@ -560,6 +566,7 @@ canvas, svg { display: block; }
 @media (max-width: 1080px) {
   .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .steps::before { top: 0; bottom: 0; left: 6px; right: auto; width: 1px; height: auto; }
+  .steps::after { top: 0; bottom: 0; left: 5.5px; right: auto; width: 2px; height: auto; transform: scaleY(var(--p, 0)); transform-origin: center top; }
   .step { padding: 0 0 36px 44px; }
   .step:last-child { padding-bottom: 0; }
   .step__text { max-width: 34em; }

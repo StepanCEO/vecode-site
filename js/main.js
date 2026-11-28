@@ -759,3 +759,37 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
     });
   });
 })();
+
+/* ---------- Линия «Как мы работаем» заполняется зелёным при прокрутке ---------- */
+// На телефоне линия вертикальная (заполняется сверху вниз), на компьютере — горизонтальная (слева направо).
+// Кружок шага становится зелёным, когда линия до него дошла.
+(function initStepsProgress() {
+  const lists = [...document.querySelectorAll('.steps')];
+  if (!lists.length) return;
+  const update = () => {
+    const vh = window.innerHeight;
+    lists.forEach((list) => {
+      const r = list.getBoundingClientRect();
+      const steps = [...list.children];
+      const vertical = getComputedStyle(list).gridTemplateColumns.trim().split(/\s+/).length < 2;
+      let p;
+      if (vertical) {
+        const anchor = vh * 0.6; // линия «догоняет» точку чуть ниже середины экрана
+        p = clamp((anchor - r.top) / Math.max(1, r.height), 0, 1);
+        steps.forEach((st) => st.classList.toggle('is-done', st.getBoundingClientRect().top + 6 <= anchor));
+      } else {
+        p = clamp((vh * 0.85 - r.top) / (vh * 0.45), 0, 1);
+        steps.forEach((st) => st.classList.toggle('is-done', p > 0 && (st.getBoundingClientRect().left - r.left) / Math.max(1, r.width) <= p));
+      }
+      list.style.setProperty('--p', p.toFixed(4));
+    });
+  };
+  let raf = 0;
+  const onScroll = () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
