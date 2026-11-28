@@ -594,6 +594,12 @@ export function tenderPage({ t, services, headHtml, updated }) {
 }
 
 /* ---------------- о студии ---------------- */
+// «Договор и гарантии» → «Договор и <em>гарантии</em>.»
+function sectionTitle(t) {
+  const i = t.lastIndexOf(' ');
+  return i < 0 ? `<em>${esc(t)}</em>.` : `${typo(t.slice(0, i))} <em>${esc(t.slice(i + 1))}</em>.`;
+}
+
 export function aboutPage({ a, services, headHtml, updated }) {
   const rel = '../';
   const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
@@ -702,22 +708,22 @@ ${a.founder ? `
       </div>
     </div>
   </section>
-${a.engineering ? `
-  <section class="panel" id="engineering">
+${[['contract', a.contract], ['engineering', a.engineering]].filter(([, sec]) => sec).map(([id, sec], k) => `
+  <section class="${k % 2 ? 'panel' : 'section'}" id="${id}">
     <div class="container">
       <div class="section__head">
-        <h2 class="section__title" data-reveal>Инженерная <em>база</em>.</h2>
-        <p class="section__note" data-reveal>${typo(a.engineering.note)}</p>
+        <h2 class="section__title" data-reveal>${sectionTitle(sec.title)}</h2>
+        <p class="section__note" data-reveal>${typo(sec.note)}</p>
       </div>
       <div class="about-grid">
-        ${a.engineering.items.map(([t, d], i) => `<article class="about-card about-card--short" data-reveal>
+        ${sec.items.map(([t, d], i) => `<article class="about-card about-card--short${k % 2 ? '' : ' about-card--line'}" data-reveal>
           <span class="about-card__num">${String(i + 1).padStart(2, '0')}</span>
           <h3 class="about-card__title">${typo(t)}</h3>
           <p class="about-card__text">${typo(d)}</p>
         </article>`).join('\n        ')}
       </div>
     </div>
-  </section>` : ''}
+  </section>`).join('')}
 ${requisites.length ? `
   <section class="section" id="requisites">
     <div class="container about-intro">
