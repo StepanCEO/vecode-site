@@ -37,6 +37,8 @@ export const SITE = {
     inn: null, // TODO
     ogrn: null, // TODO: ОГРН или ОГРНИП
     address: null, // TODO: юридический адрес / адрес регистрации ИП
+    // Банковские реквизиты для страницы «Контакты» (/kontakty/). Пока null — там видно «появится после регистрации ИП».
+    bank: { account: null, name: null, bik: null, corr: null }, // TODO: р/с, банк, БИК, к/с
     email: 'vecode@vecode.tech', // почта для обращений по персональным данным — общая рабочая
     // Где физически размещён сайт. При переезде на российский хостинг — поменять.
     hosting: 'GitHub Pages (GitHub, Inc., США)',

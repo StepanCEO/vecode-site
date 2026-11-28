@@ -7,13 +7,13 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, FACTS, abs } from './seo/config.mjs';
-import { SERVICES, HOME, HOME_FAQ, HUB, TENDER, ABOUT, CASES, CASES_HUB, CLIENTS, PRODUCT, REVIEWS } from './seo/content.mjs';
+import { SERVICES, HOME, HOME_FAQ, HUB, TENDER, ABOUT, CASES, CASES_HUB, CLIENTS, PRODUCT, REVIEWS, CONTACTS } from './seo/content.mjs';
 import {
   ID, graph, buildOrganization, buildWebSite, buildWebPage, buildPrimaryImage, buildBreadcrumbs,
   buildService, buildFaqPage, buildItemList,
 } from './seo/jsonld.mjs';
 import {
-  head, header, footer, homeServices, faqItems, formChips, servicePage, hubPage, notFoundPage, servicePath, legalPage, tenderPage, aboutPage, casesHubPage, casePage, homeCases, casePath, clientsTicker, homeProduct, homeReviews, productPage, BASE,
+  head, header, footer, homeServices, faqItems, formChips, servicePage, hubPage, notFoundPage, servicePath, legalPage, tenderPage, aboutPage, casesHubPage, casePage, homeCases, casePath, clientsTicker, homeProduct, homeReviews, productPage, contactsPage, BASE,
 } from './seo/templates.mjs';
 import { LEGAL_PAGES, missingLegal } from './seo/legal.mjs';
 
@@ -165,6 +165,24 @@ for (const [i, c] of CASES.entries()) {
   const headHtml = head({ title: ABOUT.title, description: ABOUT.description, path, rel: '../', jsonld });
   await write('o-studii/index.html', aboutPage({ a: ABOUT, services: SERVICES, headHtml, updated: SITE.updated }));
   pages.push({ path, file: 'o-studii/index.html', title: ABOUT.title, description: ABOUT.description, updated: SITE.updated, priority: '0.7' });
+}
+
+/* ---------- контакты и реквизиты ---------- */
+{
+  const path = CONTACTS.path;
+  const jsonld = graph([
+    buildOrganization({ services: SERVICES }),
+    buildWebSite(),
+    buildWebPage({ path, title: CONTACTS.title, description: CONTACTS.description, type: 'ContactPage', updated: SITE.updated, mainEntity: ID.org }),
+    buildPrimaryImage(path),
+    buildBreadcrumbs(path, [
+      { name: 'Главная', path: '/' },
+      { name: 'Контакты', path },
+    ]),
+  ]);
+  const headHtml = head({ title: CONTACTS.title, description: CONTACTS.description, path, rel: '../', jsonld });
+  await write('kontakty/index.html', contactsPage({ c: CONTACTS, services: SERVICES, headHtml, updated: SITE.updated }));
+  pages.push({ path, file: 'kontakty/index.html', title: CONTACTS.title, description: CONTACTS.description, updated: SITE.updated, priority: '0.6' });
 }
 
 /* ---------- пригласить в тендер ---------- */
@@ -321,6 +339,7 @@ ${SERVICES.map(svcLine).join('\n')}
 ${CASES.map((c) => `- [${c.name}](${abs(casePath(c))}): ${c.lead}`).join('\n')}
 - [Частые вопросы](${abs('/#faq')}): стоимость, сроки, права на код, поддержка
 - [Оставить заявку](${abs('/#contact')}): форма для обсуждения проекта
+- [Контакты и реквизиты](${abs('/kontakty/')}): почта, мессенджеры и реквизиты для договора
 - [Пригласить в тендер](${abs('/tender/')}): приглашение в тендер или закупку
 
 ## Optional

@@ -36,6 +36,7 @@
 - [SMM-панель под ключ за неделю](https://stepanceo.github.io/vecode-site/proekty/smm-panel/): Сервис заказов, оплат и автоматизации продвижения в Telegram и соцсетях: сайт, личный кабинет, админка и API для реселлеров.
 - [Частые вопросы](https://stepanceo.github.io/vecode-site/#faq): стоимость, сроки, права на код, поддержка
 - [Оставить заявку](https://stepanceo.github.io/vecode-site/#contact): форма для обсуждения проекта
+- [Контакты и реквизиты](https://stepanceo.github.io/vecode-site/kontakty/): почта, мессенджеры и реквизиты для договора
 - [Пригласить в тендер](https://stepanceo.github.io/vecode-site/tender/): приглашение в тендер или закупку
 
 ## Optional

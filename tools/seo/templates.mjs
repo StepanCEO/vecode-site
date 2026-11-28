@@ -111,7 +111,7 @@ export function header(rel, { home = false } = {}) {
       <a href="${r}proekty/">Кейсы</a>
       <a href="${r}uslugi/">Услуги</a>
       <a href="${r}#brief">Бриф</a>
-      <a href="${r}#contact">Контакты</a>
+      <a href="${r}kontakty/">Контакты</a>
     </nav>
     <div class="header__actions">
       <a class="header__tender" href="${r}tender/">Пригласить в&nbsp;тендер</a>
@@ -128,7 +128,7 @@ export function header(rel, { home = false } = {}) {
     <a href="${r}proekty/"><span>01</span>Кейсы</a>
     <a href="${r}uslugi/"><span>02</span>Услуги</a>
     <a href="${r}#brief"><span>03</span>Бриф</a>
-    <a href="${r}#contact"><span>04</span>Контакты</a>
+    <a href="${r}kontakty/"><span>04</span>Контакты</a>
   </nav>
   <div class="menu__actions">
     <a class="btn btn--accent" href="${r}#contact">Обсудить проект
@@ -188,6 +188,7 @@ export function footer(rel, services, { home = false, updated = SITE.updated } =
       </nav>
       <div class="footer__col">
         <p class="footer__label">Связаться</p>
+        <a href="${r}kontakty/">Контакты и&nbsp;реквизиты</a>
         ${SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : '<!-- TODO: рабочая почта (SITE.email в tools/seo/config.mjs) -->'}
         ${SITE.phone ? `<a href="tel:${esc(SITE.phone.replace(/[^+\d]/g, ''))}">${esc(SITE.phone)}</a>` : ''}
         ${SITE.telegram ? `<a href="${esc(SITE.telegram)}" rel="noopener">Telegram</a>` : ''}
@@ -848,6 +849,80 @@ export function homeCases(cases) {
         </a>`).join('\n        ')}
       </div>
     </div>`;
+}
+
+export function contactsPage({ c, services, headHtml, updated }) {
+  const rel = '../';
+  const L = SITE.legal;
+  const B = L.bank || {};
+  const soon = '<span class="contact-soon">скоро</span>';
+  const channels = [
+    ['Почта', SITE.email ? `<a class="link" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : soon, 'Для заявок, вопросов и документов'],
+    ['Telegram', SITE.telegram ? `<a class="link" href="${esc(SITE.telegram)}" target="_blank" rel="noopener">Написать в Telegram</a>` : soon, 'Быстрые вопросы и созвоны'],
+    ['Телефон', SITE.phone ? `<a class="link" href="tel:${esc(SITE.phone.replace(/[^+\d]/g, ''))}">${esc(SITE.phone)}</a>` : soon, 'По будням, в рабочее время'],
+    ['Workspace', SITE.workspace ? `<a class="link" href="${esc(SITE.workspace)}" target="_blank" rel="noopener">Профиль студии</a>` : soon, 'Отзывы и рейтинг студии'],
+  ];
+  const pend = '<span class="req-pending">появится после регистрации ИП</span>';
+  const rows = [
+    ['Наименование', L.operator],
+    ['ИНН', L.inn],
+    ['ОГРНИП', L.ogrn],
+    ['Адрес регистрации', L.address],
+    ['Расчётный счёт', B.account],
+    ['Банк', B.name],
+    ['БИК', B.bik],
+    ['Корреспондентский счёт', B.corr],
+    ['Почта для документов', L.email || SITE.email],
+  ];
+  const missing = rows.some(([, v]) => !v);
+  const body = `
+  <section class="hero hero--page">
+    <div class="container">
+      ${crumbs([{ name: 'Главная', href: rel }, { name: 'Контакты' }])}
+      <h1 class="page-title">${typo(c.h1)}</h1>
+      <p class="page-lead">${typo(c.answer)}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="channels">
+    <div class="container">
+      <div class="contact-grid">
+        ${channels.map(([k, v, note]) => `<article class="contact-card" data-reveal>
+          <p class="contact-card__label">${esc(k)}</p>
+          <p class="contact-card__value">${v}</p>
+          <p class="contact-card__note">${typo(note)}</p>
+        </article>`).join('\n        ')}
+        <article class="contact-card contact-card--accent" data-reveal>
+          <p class="contact-card__label">Обсудить проект</p>
+          <p class="contact-card__value">${typo('Расскажите о задаче — предложим время для знакомства')}</p>
+          <div class="contact-card__actions">
+            <a class="btn btn--white" href="${rel}#brief">Оставить заявку <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="${rel}#contact" data-ask aria-haspopup="dialog">Задать вопрос</a>
+            <a class="btn btn--ghost" href="${rel}tender/">Пригласить в&nbsp;тендер</a>
+          </div>
+        </article>
+        <article class="contact-card" data-reveal>
+          <p class="contact-card__label">Где работаем</p>
+          <p class="contact-card__value">${typo('Удалённо, по всей России')}</p>
+          <p class="contact-card__note">${typo('Созвоны в Телемосте, Zoom или Google Meet — как вам удобно. Отвечаем в течение рабочего дня.')}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="requisites">
+    <div class="container about-intro">
+      <div>
+        <h2 class="about-intro__title">Реквизиты</h2>
+        <p class="requisites-note">${typo(missing ? c.pending : 'Для договора, счёта и тендерной документации.')}</p>
+      </div>
+      <dl class="requisites">
+        ${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v ? esc(v) : pend}</dd></div>`).join('\n        ')}
+      </dl>
+    </div>
+  </section>
+${cta(rel)}`;
+  return page({ headHtml, rel, services, body, updated });
 }
 
 export function casesHubPage({ hub, cases, services, headHtml, updated }) {
