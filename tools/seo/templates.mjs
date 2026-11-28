@@ -635,7 +635,7 @@ ${a.founder ? `
   <section class="section section--tight" id="founder" aria-labelledby="founder-name">
     <div class="container founder" data-reveal>
       <div class="founder__photo">${a.founder.photo
-        ? `<img src="${rel}${a.founder.photo.base}-480.webp" srcset="${rel}${a.founder.photo.base}-480.webp 480w, ${rel}${a.founder.photo.base}-960.webp 960w" sizes="(max-width: 900px) 80vw, 36vw" width="${a.founder.photo.w}" height="${a.founder.photo.h}" alt="${esc(a.founder.name)}, ${esc(a.founder.role.toLowerCase())}" loading="lazy" decoding="async">`
+        ? `<img src="${rel}${a.founder.photo.base}-480.webp" srcset="${rel}${a.founder.photo.base}-480.webp 480w, ${rel}${a.founder.photo.base}-960.webp 960w" sizes="(max-width: 900px) 80vw, 36vw" width="${a.founder.photo.w}" height="${a.founder.photo.h}" alt="${esc(a.founder.name)} — ${esc(a.founder.role)}" loading="lazy" decoding="async">`
         : `<span class="founder__initials" aria-hidden="true">${esc(a.founder.initials)}</span>`}</div>
       <div class="founder__body">
         <p class="tile__tag">основатель</p>
@@ -958,7 +958,9 @@ export function homeReviews(r) {
             <span class="review__letter-text"><b>Смотреть письмо</b><span>${x.letter.pages} стр. · ${esc(x.letter.date)}</span></span>
           </button>` : ''}
           <figcaption class="review__by">
-            <span class="review__avatar" aria-hidden="true">${esc(x.initial || x.name[0].toUpperCase())}</span>
+            ${x.avatar
+              ? `<img class="review__avatar review__avatar--img${x.logo ? ' review__avatar--logo' : ''}" src="${esc(x.avatar)}" width="88" height="88" alt="" loading="lazy" decoding="async">`
+              : `<span class="review__avatar" aria-hidden="true">${esc(x.initial || x.name[0].toUpperCase())}</span>`}
             <span class="review__who"><b>${esc(x.name)}</b><span>${typo(x.project)}</span></span>${x.case ? `
             <a class="review__case" href="proekty/${esc(x.case)}/">Кейс <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>` : ''}
           </figcaption>
