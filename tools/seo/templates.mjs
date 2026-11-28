@@ -2,6 +2,7 @@
 import { SITE, abs } from './config.mjs';
 import { jsonLdScript } from './jsonld.mjs';
 import { LEGAL_PAGES } from './legal.mjs';
+import { SERVICE_TRUST } from './content.mjs';
 
 export const esc = (s) =>
   String(s ?? '')
@@ -409,6 +410,22 @@ export function servicePage({ s, services, headHtml, updated }) {
     <div class="container page-grid">
       <h2 class="page-h2">На каких технологиях делаем?</h2>
       <ul class="tags">${s.stack.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="trust" aria-labelledby="trust-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title" id="trust-title" data-reveal>${sectionTitle(SERVICE_TRUST.title)}</h2>
+        <p class="section__note" data-reveal><a class="link" href="${rel}o-studii/#contract">Договор и&nbsp;гарантии подробно <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="trust-grid">
+        ${SERVICE_TRUST.items.map(([t, d], i) => `<article class="about-card about-card--short about-card--line" data-reveal>
+          <span class="about-card__num">${String(i + 1).padStart(2, '0')}</span>
+          <h3 class="about-card__title">${typo(t)}</h3>
+          <p class="about-card__text">${typo(d)}</p>
+        </article>`).join('\n        ')}
+      </div>
     </div>
   </section>
 ${faqBlock(s.faq, { note: `Не нашли свой? <a class="link link--inline" href="${rel}#contact">Напишите нам</a>&nbsp;— ответим в&nbsp;течение рабочего дня.`, idPrefix: 'faq' })}
