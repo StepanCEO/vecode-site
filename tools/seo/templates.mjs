@@ -937,7 +937,8 @@ export function homeReviews(r) {
           <blockquote class="review__text"><p>${typo(x.text)}</p></blockquote>
           <figcaption class="review__by">
             <span class="review__avatar" aria-hidden="true">${esc(x.name[0].toUpperCase())}</span>
-            <span class="review__who"><b>${esc(x.name)}</b><span>${typo(x.project)}</span></span>
+            <span class="review__who"><b>${esc(x.name)}</b><span>${typo(x.project)}</span></span>${x.case ? `
+            <a class="review__case" href="proekty/${esc(x.case)}/">Кейс <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>` : ''}
           </figcaption>
         </figure>`).join('\n        ')}
       </div>
