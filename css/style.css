@@ -736,13 +736,13 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
 .hero--home .nobr { white-space: nowrap; }
 .hero__cta { height: auto; padding: 0.9em 1.8em; font-size: clamp(16px, 1.33vw, 24px); font-weight: 500; }
 
-/* ноутбук справа, по центру блока по высоте. Не шире 700 px: снимок 1392 px остаётся чётким на Retina (2×).
+/* ноутбук справа, по центру блока по высоте. Не шире 680 px: снимок 1362 px остаётся чётким на Retina (2×).
    Фон у картинки прозрачный, тень полупрозрачная — лежит на сером фоне блока без рамки */
 .hero--home .hero__visual--photo {
   position: absolute; z-index: 1; right: clamp(16px, 3vw, 80px);
-  --w: min(46vw, 700px);
-  top: 50%; bottom: auto; width: var(--w); height: auto; margin: calc(var(--w) / -3.15 + var(--header) / 3) 0 0;
-  max-width: none; max-height: none; aspect-ratio: 1392 / 885;
+  --w: min(46vw, 680px);
+  top: 50%; bottom: auto; width: var(--w); height: auto; margin: calc(var(--w) / -3.1 + var(--header) / 3) 0 0;
+  max-width: none; max-height: none; aspect-ratio: 1362 / 879;
 }
 .hero--home .hero__visual--photo picture,
 .hero--home .hero__visual--photo img { display: block; width: 100%; height: auto; max-height: none; }
