@@ -725,14 +725,15 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
 .hero__badge-mark svg { display: block; width: 100%; height: 100%; }
 .hero--home .hero__title {
   margin-top: clamp(28px, 2.6vw, 48px);
-  font-size: clamp(30px, 2.5vw, 50px); font-weight: 600; line-height: 1.11; letter-spacing: -0.035em; color: #111;
+  font-size: clamp(30px, 2.5vw, 50px); font-weight: 600; line-height: 1.22; letter-spacing: -0.035em; color: #111;
   max-width: 21em; text-wrap: balance;
 }
 .hero--home .hero__lead {
   margin-top: clamp(20px, 1.7vw, 32px); max-width: 36em;
-  font-size: clamp(16px, 1.25vw, 24px); font-weight: 500; line-height: 1.17; color: #484848;
+  font-size: clamp(16px, 1.25vw, 24px); font-weight: 500; line-height: 1.5; color: #484848;
 }
-.hero--home .hero__actions { margin-top: clamp(28px, 2.4vw, 44px); }
+/* кнопка остаётся у нижнего края блока, текст над ней поднят увеличенным отступом */
+.hero--home .hero__actions { margin-top: clamp(40px, 4vw, 72px); }
 .hero--home .nobr { white-space: nowrap; }
 .hero__cta { height: auto; padding: 0.9em 1.8em; font-size: clamp(16px, 1.33vw, 24px); font-weight: 500; }
 
