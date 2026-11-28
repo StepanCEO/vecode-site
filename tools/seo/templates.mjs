@@ -638,7 +638,6 @@ ${a.founder ? `
         ? `<img src="${rel}${a.founder.photo.base}-480.webp" srcset="${rel}${a.founder.photo.base}-480.webp 480w, ${rel}${a.founder.photo.base}-960.webp 960w" sizes="(max-width: 900px) 80vw, 36vw" width="${a.founder.photo.w}" height="${a.founder.photo.h}" alt="${esc(a.founder.name)} — ${esc(a.founder.role)}" loading="lazy" decoding="async">`
         : `<span class="founder__initials" aria-hidden="true">${esc(a.founder.initials)}</span>`}</div>
       <div class="founder__body">
-        <p class="tile__tag">CEO</p>
         <blockquote class="founder__quote"><p>«${typo(a.founder.quote)}»</p></blockquote>
         <p class="founder__name" id="founder-name"><b>${esc(a.founder.name)}</b><span>${esc(a.founder.role)}</span></p>
         <div class="founder__text">
