@@ -686,3 +686,76 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
     if (e.target.closest('[data-cookie-settings]')) show();
   });
 })();
+
+/* ---------- Просмотр скана рекомендательного письма ---------- */
+// Кнопка data-letter-open открывает <dialog id="letter-…">. Листать: свайп, стрелки, миниатюры, ← →.
+// Клик по странице увеличивает её; Esc или клик по фону закрывает.
+(function initLetters() {
+  document.querySelectorAll('[data-letter-open]').forEach((openBtn) => {
+    const dlg = document.getElementById(`letter-${openBtn.dataset.letterOpen}`);
+    if (!dlg) return;
+    const pdf = dlg.querySelector('a[href$=".pdf"]');
+    if (typeof dlg.showModal !== 'function') {
+      // Очень старый браузер без <dialog>: просто открываем PDF
+      openBtn.addEventListener('click', () => pdf && window.open(pdf.href, '_blank', 'noopener'));
+      return;
+    }
+    const track = dlg.querySelector('.letter__pages');
+    const slides = [...track.children];
+    const count = dlg.querySelector('.letter__count');
+    const prev = dlg.querySelector('[data-letter-prev]');
+    const next = dlg.querySelector('[data-letter-next]');
+    const thumbs = [...dlg.querySelectorAll('[data-letter-page]')];
+    const last = slides.length - 1;
+
+    const current = () => clamp(Math.round(track.scrollLeft / Math.max(1, track.clientWidth)), 0, last);
+    let target = null; // куда листаем кнопкой — пока идёт плавная прокрутка, счётчик показывает её
+    const go = (i, instant) => {
+      const k = clamp(i, 0, last);
+      target = k;
+      track.scrollTo({ left: slides[k].offsetLeft, behavior: instant || reduceMotion ? 'auto' : 'smooth' });
+      sync(k);
+      clearTimeout(go.t);
+      go.t = setTimeout(() => { target = null; sync(); }, instant || reduceMotion ? 50 : 700);
+    };
+    const sync = (i = target ?? current()) => {
+      count.textContent = `${i + 1} / ${slides.length}`;
+      prev.disabled = i === 0;
+      next.disabled = i === last;
+      thumbs.forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
+    };
+    let raf = 0;
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => sync());
+    }, { passive: true });
+
+    openBtn.addEventListener('click', () => {
+      dlg.showModal();
+      document.body.classList.add('is-locked');
+      go(0, true);
+      sync();
+    });
+    dlg.addEventListener('close', () => {
+      document.body.classList.remove('is-locked');
+      dlg.classList.remove('is-zoomed');
+      openBtn.focus();
+    });
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg || e.target.closest('[data-letter-close]')) return dlg.close();
+      if (e.target.closest('[data-letter-prev]')) return go((target ?? current()) - 1);
+      if (e.target.closest('[data-letter-next]')) return go((target ?? current()) + 1);
+      const thumb = e.target.closest('[data-letter-page]');
+      if (thumb) return go(Number(thumb.dataset.letterPage));
+      if (e.target.matches('.letter__slide img')) {
+        const i = current();
+        dlg.classList.toggle('is-zoomed');
+        go(i, true);
+      }
+    });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go((target ?? current()) + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go((target ?? current()) - 1); }
+    });
+  });
+})();

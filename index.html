@@ -30,7 +30,7 @@
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=943b696c">
+  <link rel="stylesheet" href="css/style.css?v=632ba613">
   <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('vc-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('is-preloading');setTimeout(function(){d.classList.remove('is-preloading')},6000)}}catch(e){}})(document.documentElement);</script>
   <script type="application/ld+json">
 {
@@ -88,7 +88,12 @@
             "Россия"
           ]
         }
-      ]
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Степан Ермолов",
+        "jobTitle": "Основатель"
+      }
     },
     {
       "@type": "WebSite",
@@ -630,10 +635,22 @@
 <div class="container">
       <div class="section__head">
         <h2 class="section__title" id="reviews-title" data-reveal>Что говорят <em>клиенты</em>.</h2>
-        <p class="section__note" data-reveal>Отзывы заказчиков о&nbsp;проектах Степана, основателя студии, на&nbsp;Kwork.<br><a class="link" href="https://kwork.ru/user/stepanceo" target="_blank" rel="noopener">Все отзывы на Kwork <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p class="section__note" data-reveal>Рекомендательные письма и&nbsp;отзывы заказчиков о&nbsp;проектах Степана, основателя студии.<br><a class="link" href="https://kwork.ru/user/stepanceo" target="_blank" rel="noopener">Все отзывы на Kwork <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
       </div>
       <div class="reviews" role="list">
         <figure class="review review--accent" role="listitem" data-reveal>
+          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">рекомендательное письмо</span></div>
+          <blockquote class="review__text"><p>Работы выполнены в&nbsp;полном объёме, надлежащего качества и&nbsp;в установленные сроки. Особенно хотим отметить внимательное отношение к&nbsp;требованиям Заказчика, соблюдение утверждённого технического задания и&nbsp;готовность конструктивно работать с&nbsp;согласованиями и&nbsp;правками.</p></blockquote>
+          <button class="review__letter" type="button" data-letter-open="kavminvody" aria-haspopup="dialog">
+            <span class="review__paper" aria-hidden="true"><img src="assets/letters/kavminvody/page-1-420.webp" width="420" height="594" alt="" loading="lazy" decoding="async"></span>
+            <span class="review__letter-text"><b>Смотреть письмо</b><span>3 стр. · 18 августа 2026</span></span>
+          </button>
+          <figcaption class="review__by">
+            <span class="review__avatar" aria-hidden="true">К</span>
+            <span class="review__who"><b>АО «Кавминводы»</b><span>Сайт бренда «Новотерская»</span></span>
+          </figcaption>
+        </figure>
+        <figure class="review" role="listitem" data-reveal>
           <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">Kwork</span></div>
           <blockquote class="review__text"><p>Заказывал SMM-панель под ключ, в&nbsp;итоге получилось два сайта на&nbsp;одной базе. Подключили ЮKassa и&nbsp;крипту, Telegram-ботов для&nbsp;уведомлений, быстрый заказ без&nbsp;регистрации, тестовый баланс, удобную админку. На&nbsp;каждую правку реагировали быстро, всё доводили до&nbsp;результата, на&nbsp;телефоне тоже проверяли. Видно, что&nbsp;человек вникает в&nbsp;задачу, а&nbsp;не просто делает по&nbsp;списку. Буду обращаться ещё.</p></blockquote>
           <figcaption class="review__by">
@@ -650,15 +667,29 @@
             <span class="review__who"><b>azijmaa-s</b><span>Бот в&nbsp;MAX для&nbsp;школы английского</span></span>
           </figcaption>
         </figure>
-        <figure class="review" role="listitem" data-reveal>
-          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">Kwork</span></div>
-          <blockquote class="review__text"><p>Обратился с&nbsp;задачей, когда сроки уже поджимали, думал, что&nbsp;придётся ждать неделю. Но&nbsp;программист удивил: сделал качественную работающую программу менее чем за&nbsp;сутки. Всё чётко, без&nbsp;воды, багов не&nbsp;заметил. Рекомендую на&nbsp;100%!</p></blockquote>
-          <figcaption class="review__by">
-            <span class="review__avatar" aria-hidden="true">S</span>
-            <span class="review__who"><b>STIZO</b><span>Telegram Mini App</span></span>
-          </figcaption>
-        </figure>
       </div>
+      <dialog class="letter" id="letter-kavminvody" aria-labelledby="letter-kavminvody-title">
+        <div class="letter__bar">
+          <p class="letter__title" id="letter-kavminvody-title">Рекомендательное письмо АО «Кавминводы»<span>18 августа 2026</span></p>
+          <span class="letter__count" aria-live="polite">1 / 3</span>
+          <a class="letter__btn" href="assets/letters/kavminvody/kavminvody-rekomendatelnoe-pismo.pdf" target="_blank" rel="noopener">PDF</a>
+          <button class="letter__btn letter__close" type="button" data-letter-close aria-label="Закрыть">✕</button>
+        </div>
+        <div class="letter__stage">
+          <button class="letter__nav letter__nav--prev" type="button" data-letter-prev aria-label="Предыдущая страница"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="letter__pages">
+            <div class="letter__slide"><img src="assets/letters/kavminvody/page-1-1400.webp" width="1400" height="1980" alt="Рекомендательное письмо АО «Кавминводы», страница 1 из 3" loading="lazy" decoding="async"></div>
+            <div class="letter__slide"><img src="assets/letters/kavminvody/page-2-1400.webp" width="1400" height="1980" alt="Рекомендательное письмо АО «Кавминводы», страница 2 из 3" loading="lazy" decoding="async"></div>
+            <div class="letter__slide"><img src="assets/letters/kavminvody/page-3-1400.webp" width="1400" height="1980" alt="Рекомендательное письмо АО «Кавминводы», страница 3 из 3" loading="lazy" decoding="async"></div>
+          </div>
+          <button class="letter__nav letter__nav--next" type="button" data-letter-next aria-label="Следующая страница"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="letter__thumbs">
+          <button class="letter__thumb" type="button" data-letter-page="0" aria-label="Страница 1"><img src="assets/letters/kavminvody/page-1-420.webp" width="420" height="594" alt="" loading="lazy" decoding="async"></button>
+          <button class="letter__thumb" type="button" data-letter-page="1" aria-label="Страница 2"><img src="assets/letters/kavminvody/page-2-420.webp" width="420" height="594" alt="" loading="lazy" decoding="async"></button>
+          <button class="letter__thumb" type="button" data-letter-page="2" aria-label="Страница 3"><img src="assets/letters/kavminvody/page-3-420.webp" width="420" height="594" alt="" loading="lazy" decoding="async"></button>
+        </div>
+      </dialog>
     </div>
 <!-- /build:reviews -->
   </section>
@@ -925,6 +956,6 @@
 </div>
 <!-- /build:footer -->
 
-<script src="js/main.js?v=a14c4726" defer></script>
+<script src="js/main.js?v=db582cee" defer></script>
 </body>
 </html>

@@ -631,6 +631,24 @@ export function aboutPage({ a, services, headHtml, updated }) {
     </div>
   </section>
 
+${a.founder ? `
+  <section class="section section--tight" id="founder" aria-labelledby="founder-name">
+    <div class="container founder" data-reveal>
+      <div class="founder__photo">${a.founder.photo
+        ? `<img src="${rel}${a.founder.photo.base}-480.webp" srcset="${rel}${a.founder.photo.base}-480.webp 480w, ${rel}${a.founder.photo.base}-960.webp 960w" sizes="(max-width: 900px) 80vw, 36vw" width="${a.founder.photo.w}" height="${a.founder.photo.h}" alt="${esc(a.founder.name)}, ${esc(a.founder.role.toLowerCase())}" loading="lazy" decoding="async">`
+        : `<span class="founder__initials" aria-hidden="true">${esc(a.founder.initials)}</span>`}</div>
+      <div class="founder__body">
+        <p class="tile__tag">основатель</p>
+        <blockquote class="founder__quote"><p>«${typo(a.founder.quote)}»</p></blockquote>
+        <p class="founder__name" id="founder-name"><b>${esc(a.founder.name)}</b><span>${esc(a.founder.role)}</span></p>
+        <div class="founder__text">
+          ${a.founder.text.map((t) => `<p>${typo(t)}</p>`).join('\n          ')}
+        </div>
+        <a class="link" href="${esc(a.founder.link.url)}" target="_blank" rel="noopener">${esc(a.founder.link.label)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+` : ''}
   <section class="section">
     <div class="container">
       <div class="section__head">
@@ -933,16 +951,45 @@ export function homeReviews(r) {
       </div>
       <div class="reviews" role="list">
         ${r.items.map((x) => `<figure class="review${x.accent ? ' review--accent' : ''}" role="listitem" data-reveal>
-          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">${x.repeat ? 'повторный заказ · ' : ''}${esc(r.source.name)}</span></div>
-          <blockquote class="review__text"><p>${typo(x.text)}</p></blockquote>
+          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">${x.repeat ? 'повторный заказ · ' : ''}${esc(x.source || r.source.name)}</span></div>
+          <blockquote class="review__text"><p>${typo(x.text)}</p></blockquote>${x.letter ? `
+          <button class="review__letter" type="button" data-letter-open="${esc(x.letter.id)}" aria-haspopup="dialog">
+            <span class="review__paper" aria-hidden="true"><img src="${esc(x.letter.dir)}/page-1-420.webp" width="420" height="${Math.round((420 * x.letter.h) / x.letter.w)}" alt="" loading="lazy" decoding="async"></span>
+            <span class="review__letter-text"><b>Смотреть письмо</b><span>${x.letter.pages} стр. · ${esc(x.letter.date)}</span></span>
+          </button>` : ''}
           <figcaption class="review__by">
-            <span class="review__avatar" aria-hidden="true">${esc(x.name[0].toUpperCase())}</span>
+            <span class="review__avatar" aria-hidden="true">${esc(x.initial || x.name[0].toUpperCase())}</span>
             <span class="review__who"><b>${esc(x.name)}</b><span>${typo(x.project)}</span></span>${x.case ? `
             <a class="review__case" href="proekty/${esc(x.case)}/">Кейс <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>` : ''}
           </figcaption>
         </figure>`).join('\n        ')}
       </div>
+${r.items.filter((x) => x.letter).map((x) => letterDialog(x.letter)).join('\n')}
     </div>`;
+}
+
+// Просмотрщик скана письма: страницы листаются свайпом, стрелками и миниатюрами, клик по странице — увеличить.
+function letterDialog(l) {
+  const pages = Array.from({ length: l.pages }, (_, i) => i + 1);
+  const id = `letter-${esc(l.id)}`;
+  return `      <dialog class="letter" id="${id}" aria-labelledby="${id}-title">
+        <div class="letter__bar">
+          <p class="letter__title" id="${id}-title">${typo(l.title)}<span>${esc(l.date)}</span></p>
+          <span class="letter__count" aria-live="polite">1 / ${l.pages}</span>
+          <a class="letter__btn" href="${esc(l.pdf)}" target="_blank" rel="noopener">PDF</a>
+          <button class="letter__btn letter__close" type="button" data-letter-close aria-label="Закрыть">✕</button>
+        </div>
+        <div class="letter__stage">
+          <button class="letter__nav letter__nav--prev" type="button" data-letter-prev aria-label="Предыдущая страница"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="letter__pages">
+            ${pages.map((n) => `<div class="letter__slide"><img src="${esc(l.dir)}/page-${n}-1400.webp" width="${l.w}" height="${l.h}" alt="${typo(l.title)}, страница ${n} из ${l.pages}" loading="lazy" decoding="async"></div>`).join('\n            ')}
+          </div>
+          <button class="letter__nav letter__nav--next" type="button" data-letter-next aria-label="Следующая страница"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="letter__thumbs">
+          ${pages.map((n) => `<button class="letter__thumb" type="button" data-letter-page="${n - 1}" aria-label="Страница ${n}"><img src="${esc(l.dir)}/page-${n}-420.webp" width="420" height="${Math.round((420 * l.h) / l.w)}" alt="" loading="lazy" decoding="async"></button>`).join('\n          ')}
+        </div>
+      </dialog>`;
 }
 
 export function homeProduct(p) {

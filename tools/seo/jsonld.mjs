@@ -59,6 +59,7 @@ export function buildOrganization({ services = [] } = {}) {
     contactPoint: SITE.email || SITE.phone
       ? [{ '@type': 'ContactPoint', contactType: 'sales', email: SITE.email, telephone: SITE.phone, availableLanguage: ['Russian'], areaServed: SITE.areaServed }]
       : null,
+    founder: SITE.founder ? { '@type': 'Person', name: SITE.founder.name, jobTitle: SITE.founder.role } : null,
     sameAs: SITE.sameAs,
   };
 }
