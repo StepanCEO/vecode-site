@@ -954,12 +954,12 @@ export function homeReviews(r) {
         <h2 class="section__title" id="reviews-title" data-reveal>Что говорят <em>клиенты</em>.</h2>
         <div class="section__note" data-reveal>
           <p>${typo(r.note)}</p>
-          <p class="reviews__links">${[r.source, ...(r.more || [])].filter((x) => x.url || x.soon).map((x) => profileLink(`Отзывы на ${x.name}`, x)).join('\n            ')}</p>
+          <p class="reviews__links">${(r.more || []).filter((x) => x.url || x.soon).map((x) => profileLink(`Отзывы на ${x.name}`, x)).join('\n            ')}</p>
         </div>
       </div>
       <div class="reviews" role="list">
         ${r.items.map((x) => `<figure class="review${x.accent ? ' review--accent' : ''}" role="listitem" data-reveal>
-          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">${x.repeat ? 'повторный заказ · ' : ''}${esc(x.source || r.source.name)}</span></div>
+          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span>${x.source ? `<span class="review__src">${esc(x.source)}</span>` : ''}</div>
           <blockquote class="review__text"><p>${typo(x.text)}</p></blockquote>${x.letter ? `
           <button class="review__letter" type="button" data-letter-open="${esc(x.letter.id)}" aria-haspopup="dialog">
             <span class="review__paper" aria-hidden="true"><img src="${esc(x.letter.dir)}/page-1-420.webp" width="420" height="${Math.round((420 * x.letter.h) / x.letter.w)}" alt="" loading="lazy" decoding="async"></span>
