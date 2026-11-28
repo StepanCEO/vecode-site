@@ -55,8 +55,8 @@ export const SITE = {
   // TODO: только реальные профили — Habr, VC, Telegram-канал, Clutch, Behance и т.п.
   sameAs: [],
 
-  logo: { path: '/assets/logo-512.png', width: 512, height: 512 },
-  ogImage: { path: '/assets/og-image.png', width: 1200, height: 630, alt: 'Vecode — студия разработки полного цикла' },
+  logo: { path: '/assets/logo-512.png?v=2', width: 512, height: 512 },
+  ogImage: { path: '/assets/og-image.png?v=2', width: 1200, height: 630, alt: 'Vecode — студия разработки полного цикла' },
   themeColor: '#0C0C0D',
 };
 

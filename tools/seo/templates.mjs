@@ -60,9 +60,9 @@ export function head({ title, description, path, rel = '', robots = 'index, foll
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${img}">
   <meta name="twitter:image:alt" content="${esc(SITE.ogImage.alt)}">
-  <link rel="icon" href="${a}assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="${a}assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="${a}assets/apple-touch-icon.png">
+  <link rel="icon" href="${a}assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="${a}assets/favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="${a}assets/apple-touch-icon.png?v=2">
   <link rel="preload" href="${a}assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${a}css/style.css">
   <script>${PRELOAD_BOOT}</script>
@@ -145,9 +145,9 @@ export const SPRITE = `
   <symbol id="i-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M5 15 15 5M7 5h8v8"/>
   </symbol>
-  <symbol id="i-logo" viewBox="0 0 28 28" fill="none">
-    <path d="M5 8.5 14 23 21 11.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="22.5" cy="7.5" r="4.2" fill="#1A8754"/>
+  <symbol id="i-logo" viewBox="0 0 100 100">
+    <rect width="100" height="100" rx="24" fill="#0BC57E"/>
+    <path d="M17.4 29.7H36.3L54.7 60.3L65.7 41.6H54.7L62 29.7H82.8L58.9 70.4H41.2Z" fill="#FFFFFF"/>
   </symbol>
 </svg>`;
 
