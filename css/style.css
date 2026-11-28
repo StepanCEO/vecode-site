@@ -985,7 +985,7 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
 .review__by { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; }
 .review__avatar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--black); color: var(--white); font-size: 17px; font-weight: 600; }
 .review__avatar--img { object-fit: cover; background: var(--surface-2); }
-.review__avatar--logo, .review--accent .review__avatar--logo { padding: 1px; object-fit: contain; background: var(--white); }
+.review__avatar--logo, .review--accent .review__avatar--logo { padding: 0; object-fit: contain; background: var(--white); }
 .review__who { display: grid; gap: 2px; min-width: 0; font-size: 15px; line-height: 1.3; }
 .review__who b { font-weight: 600; overflow-wrap: anywhere; }
 .review__who span { font-size: 13px; color: var(--muted); }
