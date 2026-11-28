@@ -482,7 +482,7 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
   });
 })();
 
-/* ---------- Формы: заявка (#brief) и приглашение в тендер (#tender-form) ----------
+/* ---------- Формы: заявка (#brief), приглашение в тендер (#tender-form) и вопрос (#ask-form) ----------
    Обе отправляют JSON на CONFIG.formEndpoint (приём заявок CRM), а без него открывают письмо. */
 (function initLeadForms() {
   const forms = document.querySelectorAll('form[data-lead-form]');
@@ -515,6 +515,7 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
     company: 'Укажите компанию',
     name: 'Напишите, как к вам обращаться',
     contact: 'Оставьте контакт, чтобы мы могли ответить',
+    about: 'Напишите ваш вопрос', // обязателен только там, где у поля стоит required (окно «Задать вопрос»)
   };
 
   forms.forEach((form) => {
@@ -527,7 +528,7 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
     const val = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
 
     form.addEventListener('input', (e) => {
-      if (e.target.matches('.field input') && e.target.value.trim()) setFieldError(e.target, '');
+      if (e.target.matches('.field input, .field textarea') && e.target.value.trim()) setFieldError(e.target, '');
     });
     form.addEventListener('change', (e) => {
       if (e.target.name === 'consent' && e.target.checked) setFieldError(e.target, '');
@@ -557,6 +558,7 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
       }
 
       const isTender = kind === 'tender';
+      const isQuestion = kind === 'question';
       const about = isTender
         ? [
             `Компания: ${val('company')}`,
@@ -570,15 +572,17 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
         name: val('name'),
         company: isTender ? val('company') : undefined,
         contact: val('contact'),
-        types: isTender ? ['Тендер'] : [...form.querySelectorAll('input[name="type"]:checked')].map((i) => i.value),
+        types: isTender ? ['Тендер'] : isQuestion ? ['Вопрос'] : [...form.querySelectorAll('input[name="type"]:checked')].map((i) => i.value),
         about,
-        source: isTender ? 'Тендер' : undefined,
+        source: isTender ? 'Тендер' : isQuestion ? 'Вопрос с сайта' : undefined,
         consent: Boolean(consent?.checked),
         consent_at: new Date().toISOString(),
       };
       const done = isTender
         ? 'Спасибо! Приглашение получено — ответим в течение рабочего дня.'
-        : 'Спасибо! Заявка отправлена — ответим в течение рабочего дня.';
+        : isQuestion
+          ? 'Спасибо! Вопрос отправлен — ответим в течение рабочего дня.'
+          : 'Спасибо! Заявка отправлена — ответим в течение рабочего дня.';
 
       // 1) если задан адрес приёма заявок — отправляем туда
       if (CONFIG.formEndpoint) {
@@ -606,12 +610,12 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
       const body = [
         `Имя: ${data.name}`,
         `Контакт: ${data.contact}`,
-        data.types.length && !isTender ? `Что нужно: ${data.types.join(', ')}` : '',
-        data.about ? `\n${isTender ? '' : 'О проекте:\n'}${data.about}` : '',
+        data.types.length && !isTender && !isQuestion ? `Что нужно: ${data.types.join(', ')}` : '',
+        data.about ? `\n${isTender ? '' : isQuestion ? 'Вопрос:\n' : 'О проекте:\n'}${data.about}` : '',
       ]
         .filter(Boolean)
         .join('\n');
-      const subject = isTender ? 'Приглашение в тендер' : 'Заявка с сайта';
+      const subject = isTender ? 'Приглашение в тендер' : isQuestion ? 'Вопрос с сайта' : 'Заявка с сайта';
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       setStatus(`Открыли письмо в вашей почтовой программе. Если оно не появилось — напишите на ${email}.`);
     });
@@ -792,4 +796,28 @@ document.querySelectorAll('[data-accordion]').forEach((acc) => {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+})();
+
+/* ---------- Окно «Задать вопрос» ----------
+   Ссылки с data-ask открывают <dialog id="ask">. Закрыть: крестик, Esc или клик по фону. */
+(function initAsk() {
+  const dlg = document.getElementById('ask');
+  if (!dlg || typeof dlg.showModal !== 'function') return; // без <dialog> ссылки просто ведут к форме заявки
+  let opener = null;
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-ask]');
+    if (!link) return;
+    e.preventDefault();
+    opener = link;
+    dlg.showModal();
+    document.body.classList.add('is-locked');
+    setTimeout(() => dlg.querySelector('input')?.focus(), 50);
+  });
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg || e.target.closest('[data-ask-close]')) dlg.close();
+  });
+  dlg.addEventListener('close', () => {
+    document.body.classList.remove('is-locked');
+    opener?.focus();
+  });
 })();

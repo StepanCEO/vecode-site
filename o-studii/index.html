@@ -29,7 +29,7 @@
   <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=fc7d4a6c">
+  <link rel="stylesheet" href="../css/style.css?v=89a20e92">
   <script>(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('vc-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('is-preloading');setTimeout(function(){d.classList.remove('is-preloading')},6000)}}catch(e){}})(document.documentElement);</script>
   <script type="application/ld+json">
 {
@@ -571,6 +571,41 @@
   </div>
 </div>
 
-<script src="../js/main.js?v=7acdd686" defer></script>
+<!-- Окно «Задать вопрос»: открывают ссылки с data-ask (без JS они ведут к форме заявки #contact) -->
+<dialog class="ask" id="ask" aria-labelledby="ask-title">
+  <div class="ask__head">
+    <h2 class="ask__title" id="ask-title">Задать вопрос</h2>
+    <button class="ask__close" type="button" data-ask-close aria-label="Закрыть">✕</button>
+  </div>
+  <p class="ask__lead">Спросите что&nbsp;угодно о&nbsp;разработке, сроках или&nbsp;стоимости&nbsp;— ответим в&nbsp;течение рабочего дня.</p>
+  <form class="form ask__form" id="ask-form" novalidate data-lead-form="question">
+    <div class="field">
+      <label for="q-name">Как вас зовут</label>
+      <input id="q-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="q-contact">Телефон, Telegram или почта</label>
+      <input id="q-contact" name="contact" type="text" autocomplete="off" required>
+    </div>
+    <div class="field">
+      <label for="q-about">Ваш вопрос</label>
+      <textarea id="q-about" name="about" rows="4" required></textarea>
+    </div>
+    <div class="field field--consent">
+      <label class="consent" for="q-consent">
+        <input id="q-consent" name="consent" type="checkbox" required>
+        <span>Я даю <a href="../consent/">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен(а) с&nbsp;<a href="../privacy/">Политикой конфиденциальности</a></span>
+      </label>
+    </div>
+    <div class="form__foot">
+      <button class="btn btn--accent" type="submit">Отправить вопрос
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+    <p class="form__status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<script src="../js/main.js?v=4cc4db68" defer></script>
 </body>
 </html>

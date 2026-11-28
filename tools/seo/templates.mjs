@@ -217,6 +217,41 @@ export function footer(rel, services, { home = false, updated = SITE.updated } =
     <button type="button" class="cookie__btn" data-cookie="necessary">Только необходимые</button>
   </div>
 </div>
+
+<!-- Окно «Задать вопрос»: открывают ссылки с data-ask (без JS они ведут к форме заявки #contact) -->
+<dialog class="ask" id="ask" aria-labelledby="ask-title">
+  <div class="ask__head">
+    <h2 class="ask__title" id="ask-title">Задать вопрос</h2>
+    <button class="ask__close" type="button" data-ask-close aria-label="Закрыть">✕</button>
+  </div>
+  <p class="ask__lead">${typo('Спросите что угодно о разработке, сроках или стоимости — ответим в течение рабочего дня.')}</p>
+  <form class="form ask__form" id="ask-form" novalidate data-lead-form="question">
+    <div class="field">
+      <label for="q-name">Как вас зовут</label>
+      <input id="q-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="q-contact">Телефон, Telegram или почта</label>
+      <input id="q-contact" name="contact" type="text" autocomplete="off" required>
+    </div>
+    <div class="field">
+      <label for="q-about">Ваш вопрос</label>
+      <textarea id="q-about" name="about" rows="4" required></textarea>
+    </div>
+    <div class="field field--consent">
+      <label class="consent" for="q-consent">
+        <input id="q-consent" name="consent" type="checkbox" required>
+        <span>Я даю <a href="${r}consent/">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлен(а) с&nbsp;<a href="${r}privacy/">Политикой конфиденциальности</a></span>
+      </label>
+    </div>
+    <div class="form__foot">
+      <button class="btn btn--accent" type="submit">Отправить вопрос
+        <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+    <p class="form__status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
 `;
 }
 
@@ -428,7 +463,7 @@ export function servicePage({ s, services, headHtml, updated }) {
       </div>
     </div>
   </section>
-${faqBlock(s.faq, { note: `Не нашли свой? <a class="link link--inline" href="${rel}#contact">Напишите нам</a>&nbsp;— ответим в&nbsp;течение рабочего дня.`, idPrefix: 'faq' })}
+${faqBlock(s.faq, { note: `Не нашли свой? <a class="link link--inline" href="${rel}#contact" data-ask aria-haspopup="dialog">Напишите нам</a>&nbsp;— ответим в&nbsp;течение рабочего дня.`, idPrefix: 'faq' })}
 
   <section class="panel">
     <div class="container">
