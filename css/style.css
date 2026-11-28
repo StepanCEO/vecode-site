@@ -975,7 +975,7 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
 /* ---------- Отзывы ----------
    Сетка 3 колонки: главный отзыв зелёный и занимает 2×2, остальные — светлые карточки.
    На телефоне — горизонтальная лента с прокруткой пальцем. */
-.reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .review { display: flex; flex-direction: column; gap: 18px; min-height: 280px; margin: 0; padding: clamp(24px, 2.4vw, 36px); border-radius: 28px; background: var(--surface); }
 .review__quote { display: block; height: 30px; font-size: 72px; font-weight: 600; line-height: 0.9; color: var(--green); }
 .review__text { margin: 0; font-size: 16px; line-height: 1.6; }
@@ -986,7 +986,13 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
 .review__who span { font-size: 13px; color: var(--muted); }
 .review__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .review__src { flex: none; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
-.review--accent { grid-column: span 2; grid-row: span 2; background: var(--green); color: var(--white); }
+/* Главный отзыв — на всю ширину: слева текст, справа стопка листов письма */
+.review--accent { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 20px clamp(32px, 5vw, 88px); min-height: 0; background: var(--green); color: var(--white); }
+.review--accent .review__top { grid-column: 1 / -1; }
+.review--accent .review__text, .review--accent .review__by { grid-column: 1; }
+.review--accent .review__by { margin-top: 0; }
+.review--accent .review__letter { grid-column: 2; grid-row: 2 / span 2; align-self: center; flex-direction: column; align-items: flex-start; gap: 22px; margin: 0; padding: 22px 26px 22px 22px; }
+.review--accent .review__paper { width: clamp(150px, 13vw, 190px); }
 .review--accent .review__quote { height: 64px; font-size: 150px; color: var(--green-bright); }
 .review--accent .review__text { max-width: 26em; font-size: clamp(22px, 1.95vw, 30px); font-weight: 500; line-height: 1.22; letter-spacing: -0.025em; text-wrap: pretty; }
 .review--accent .review__avatar { background: var(--white); color: var(--green-hover); }
@@ -1055,6 +1061,10 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
   .review { flex: 0 0 min(84%, 420px); min-height: 360px; scroll-snap-align: start; }
   .review--accent .review__quote { height: 44px; font-size: 104px; }
   .review--accent .review__text { font-size: 18px; line-height: 1.35; }
+  .review--accent { display: flex; flex-direction: column; gap: 18px; }
+  .review--accent .review__by { margin-top: auto; }
+  .review--accent .review__letter { flex-direction: row; align-items: center; gap: 18px; align-self: flex-start; padding: 12px 22px 12px 14px; }
+  .review--accent .review__paper { width: 58px; }
   .review__by { flex-wrap: wrap; }
   .review__case { flex-basis: 100%; justify-content: center; margin: 6px 0 0; }
 }
