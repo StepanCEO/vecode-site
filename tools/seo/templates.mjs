@@ -950,10 +950,6 @@ export function homeReviews(r) {
   return `    <div class="container">
       <div class="section__head">
         <h2 class="section__title" id="reviews-title" data-reveal>Что говорят <em>клиенты</em>.</h2>
-        <div class="section__note" data-reveal>
-          <p>${typo(r.note)}</p>
-          <p class="reviews__links">${(r.more || []).filter((x) => x.url || x.workspace).map((x) => profileLink(`Отзывы на ${x.name}`, x)).join('\n            ')}</p>
-        </div>
       </div>
       <div class="reviews" role="list">
         ${r.items.map((x) => `<figure class="review${x.accent ? ' review--accent' : ''}" role="listitem" data-reveal>
