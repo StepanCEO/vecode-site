@@ -417,7 +417,7 @@ export const ABOUT = {
   // Основатель. Фото — assets/founder/stepan-ermolov-{480,960}.webp; если photo: null, показываем инициалы.
   founder: {
     name: 'Степан Ермолов',
-    role: 'Основатель Vecode',
+    role: 'CEO Vecode',
     initials: 'СЕ',
     photo: { base: 'assets/founder/stepan-ermolov', w: 960, h: 1280 }, // -480.webp и -960.webp
     quote: 'Код — только инструмент. Главное в продукте — чтобы им пользовались и он зарабатывал бизнесу деньги.',
@@ -425,7 +425,10 @@ export const ABOUT = {
       'Два года занимался коммерческой разработкой сам: сайты, Telegram-боты, CRM и автоматизации для бизнеса — больше 40 выполненных заказов на Kwork.',
       'Когда задач стало больше, чем можно качественно сделать в одиночку, решил делегировать работу команде и масштабироваться — так появилась Vecode. Сам разбираю задачу на старте и отвечаю за результат каждого проекта.',
     ],
-    link: { label: 'Отзывы на Kwork', url: 'https://kwork.ru/user/stepanceo' },
+    links: [
+      { label: 'Отзывы на Kwork', url: 'https://kwork.ru/user/stepanceo' },
+      { label: 'Профиль на Workspace', url: null, soon: true }, // TODO: вписать url и убрать soon
+    ],
   },
   stats: [
     ['8', 'направлений', 'Сайты, CRM, чат-боты, AI-агенты, веб- и мобильные приложения, автоматизация и интеграции.'],
@@ -691,8 +694,10 @@ export const CLIENTS = ['АО «Кавминводы»', 'TelegaClub', 'Лизи
 // и отзывы с Kwork (профиль основателя; исправлена только опечатка «сто» → «что»). Показываем 3 лучших.
 // Новые отзывы добавлять сюда же; выдумывать или переписывать по смыслу нельзя.
 export const REVIEWS = {
-  note: 'Рекомендательные письма и отзывы заказчиков о проектах Степана, основателя студии.',
+  note: 'Рекомендательные письма и отзывы заказчиков о проектах Степана, CEO Vecode.',
   source: { name: 'Kwork', url: 'https://kwork.ru/user/stepanceo' },
+  // Ещё площадки с отзывами — ссылка появится на сайте, когда будет вписан url
+  more: [{ name: 'Workspace', url: null, soon: true }], // TODO: вписать url профиля на workspace.ru и убрать soon
   items: [
     { name: 'АО «Кавминводы»', initial: 'К', avatar: 'assets/reviews/kavminvody-logo.webp', logo: true, project: 'Сайт бренда «Новотерская»', source: 'рекомендательное письмо', accent: true,
       // Скан письма: страницы — assets/letters/kavminvody/page-N-{420,1400}.webp, целиком — PDF

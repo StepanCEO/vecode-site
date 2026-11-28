@@ -638,13 +638,13 @@ ${a.founder ? `
         ? `<img src="${rel}${a.founder.photo.base}-480.webp" srcset="${rel}${a.founder.photo.base}-480.webp 480w, ${rel}${a.founder.photo.base}-960.webp 960w" sizes="(max-width: 900px) 80vw, 36vw" width="${a.founder.photo.w}" height="${a.founder.photo.h}" alt="${esc(a.founder.name)} — ${esc(a.founder.role)}" loading="lazy" decoding="async">`
         : `<span class="founder__initials" aria-hidden="true">${esc(a.founder.initials)}</span>`}</div>
       <div class="founder__body">
-        <p class="tile__tag">основатель</p>
+        <p class="tile__tag">CEO</p>
         <blockquote class="founder__quote"><p>«${typo(a.founder.quote)}»</p></blockquote>
         <p class="founder__name" id="founder-name"><b>${esc(a.founder.name)}</b><span>${esc(a.founder.role)}</span></p>
         <div class="founder__text">
           ${a.founder.text.map((t) => `<p>${typo(t)}</p>`).join('\n          ')}
         </div>
-        <a class="link" href="${esc(a.founder.link.url)}" target="_blank" rel="noopener">${esc(a.founder.link.label)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="reviews__links">${a.founder.links.filter((l) => l.url || l.soon).map((l) => profileLink(l.label, l)).join('\n          ')}</p>
       </div>
     </div>
   </section>
@@ -943,11 +943,20 @@ export function clientsTicker(clients) {
 /* ---------------- собственный продукт ---------------- */
 
 /** Блок продукта на главной (между маркерами build:product) */
+// Ссылка на профиль на площадке. Без url, но с soon — неактивная плашка «скоро» (не битая ссылка).
+function profileLink(label, x) {
+  if (x.url) return `<a class="link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(label)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+  return `<span class="link link--soon" aria-disabled="true">${esc(label)} <small>скоро</small></span>`;
+}
+
 export function homeReviews(r) {
   return `    <div class="container">
       <div class="section__head">
         <h2 class="section__title" id="reviews-title" data-reveal>Что говорят <em>клиенты</em>.</h2>
-        <p class="section__note" data-reveal>${typo(r.note)}<br><a class="link" href="${esc(r.source.url)}" target="_blank" rel="noopener">Все отзывы на ${esc(r.source.name)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <div class="section__note" data-reveal>
+          <p>${typo(r.note)}</p>
+          <p class="reviews__links">${[r.source, ...(r.more || [])].filter((x) => x.url || x.soon).map((x) => profileLink(`Отзывы на ${x.name}`, x)).join('\n            ')}</p>
+        </div>
       </div>
       <div class="reviews" role="list">
         ${r.items.map((x) => `<figure class="review${x.accent ? ' review--accent' : ''}" role="listitem" data-reveal>
