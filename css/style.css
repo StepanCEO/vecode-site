@@ -703,9 +703,9 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
   .preloader__tags { display: none; }
 }
 
-/* ---------- Первый экран главной (по образцу fcore.tech) ----------
+/* ---------- Первый экран главной ----------
    Светло-серый блок со скруглёнными нижними углами; текст прижат к низу слева,
-   крупное фото руки со смартфоном справа, заходит под шапку и обрезается нижним краем.
+   справа ноутбук с сайтом Vecode (assets/hero/macbook-*).
    Размеры сняты с образца при ширине 1440 px и растут вместе с шириной экрана. */
 .hero--home {
   --hero-pb: clamp(48px, 5vw, 96px);
@@ -736,18 +736,16 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
 .hero--home .nobr { white-space: nowrap; }
 .hero__cta { height: auto; padding: 0.9em 1.8em; font-size: clamp(16px, 1.33vw, 24px); font-weight: 500; }
 
-/* фото: во всю высоту блока, прижато к правому краю экрана; низ (срез запястья) совпадает с краем блока.
-   Фон снимка совпадает с фоном блока, поэтому текст лежит поверх него без рамки */
+/* ноутбук справа, по центру блока по высоте. Не шире 700 px: снимок 1392 px остаётся чётким на Retina (2×).
+   Фон у картинки прозрачный, тень полупрозрачная — лежит на сером фоне блока без рамки */
 .hero--home .hero__visual--photo {
-  position: absolute; z-index: 1; right: clamp(24px, 5vw, 120px); /* отступ от правого края: телефон целиком в кадре */
-  /* не выше 680 px: при ширине ~573 px снимок 1151 px остаётся чётким на Retina (2×), без растягивания */
-  bottom: 0; height: min(100%, 680px); width: auto; max-width: none; max-height: none; margin: 0; aspect-ratio: 1151 / 1367;
+  position: absolute; z-index: 1; right: clamp(16px, 3vw, 80px);
+  --w: min(46vw, 700px);
+  top: 50%; bottom: auto; width: var(--w); height: auto; margin: calc(var(--w) / -3.15 + var(--header) / 3) 0 0;
+  max-width: none; max-height: none; aspect-ratio: 1392 / 885;
 }
 .hero--home .hero__visual--photo picture,
-.hero--home .hero__visual--photo img { display: block; width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: bottom; }
-
-/* на ноутбуках блок ниже, и верх телефона упирался бы в кнопки шапки */
-@media (max-width: 1280px) { .hero--home .hero__visual--photo { height: min(92%, 680px); right: 24px; } }
+.hero--home .hero__visual--photo img { display: block; width: 100%; height: auto; max-height: none; }
 
 /* шапка на сером первом экране прозрачная, как у образца; фон появляется при прокрутке */
 .header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -757,7 +755,7 @@ html.is-preloading .hero [data-reveal] { animation-play-state: paused; }
   .hero--home { height: auto; padding: calc(var(--header) + 32px) 0 0; }
   .hero--home .hero__grid { display: flex; flex-direction: column; height: auto; }
   .hero--home .hero__text { position: static; width: auto; }
-  .hero--home .hero__visual--photo { position: relative; right: auto; height: auto; width: min(86%, 420px); align-self: center; margin-top: 24px; }
+  .hero--home .hero__visual--photo { position: relative; right: auto; top: auto; height: auto; width: min(100%, 560px); align-self: center; margin: 32px 0 clamp(28px, 6vw, 48px); }
   .hero--home .hero__cta { width: 100%; justify-content: center; }
 }
 
