@@ -426,7 +426,7 @@ export const ABOUT = {
       'Когда задач стало больше, чем можно качественно сделать в одиночку, решил делегировать работу команде и масштабироваться — так появилась Vecode. Сам разбираю задачу на старте и отвечаю за результат каждого проекта.',
     ],
     links: [
-      { label: 'Профиль на Workspace', url: null, soon: true }, // TODO: вписать url и убрать soon
+      { label: 'Профиль на Workspace', workspace: true }, // ссылка из SITE.workspace
     ],
   },
   stats: [
@@ -696,7 +696,7 @@ export const CLIENTS = ['АО «Кавминводы»', 'TelegaClub', 'Лизи
 export const REVIEWS = {
   note: 'Рекомендательные письма и отзывы заказчиков о проектах Степана, CEO Vecode.',
   // Ещё площадки с отзывами — ссылка появится на сайте, когда будет вписан url
-  more: [{ name: 'Workspace', url: null, soon: true }], // TODO: вписать url профиля на workspace.ru и убрать soon
+  more: [{ name: 'Workspace', workspace: true }], // ссылка берётся из SITE.workspace (tools/seo/config.mjs)
   items: [
     { name: 'АО «Кавминводы»', initial: 'К', avatar: 'assets/reviews/kavminvody-logo-color.webp', logo: true, project: 'Сайт бренда «Новотерская»', source: 'рекомендательное письмо', accent: true,
       // Скан письма: страницы — assets/letters/kavminvody/page-N-{420,1400}.webp, целиком — PDF

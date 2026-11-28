@@ -446,6 +446,8 @@ canvas, svg { display: block; }
 .footer__links a:hover, .footer__col a:hover { color: var(--green-bright); }
 .footer__cols { margin-top: clamp(28px, 3vw, 40px); }
 .footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 15px; }
+.footer__soon { color: var(--muted); cursor: default; }
+.footer__soon small { margin-left: 6px; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 11px; }
 .footer__label { margin-bottom: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .footer__word {
   margin: clamp(40px, 6vw, 88px) 0 0 -0.04em; font-size: clamp(88px, 27.5vw, 400px); font-weight: 600; line-height: 0.82; letter-spacing: -0.06em;

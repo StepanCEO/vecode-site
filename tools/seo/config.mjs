@@ -27,6 +27,7 @@ export const SITE = {
   phone: null, // TODO: телефон в формате +7XXXXXXXXXX, если владелец решит публиковать
   address: null, // TODO: адрес, если будет офис; для удалённой работы можно не указывать
   founder: { name: 'Степан Ермолов', role: 'CEO' },
+  since: '2025', // первый год в подвале: «© 2025–текущий год»
   legalName: null, // TODO: юрлицо (ООО/ИП) после регистрации
 
   // ---- Реквизиты оператора персональных данных (подставляются в юридические документы) ----
@@ -47,6 +48,8 @@ export const SITE = {
   // и загружать её только после согласия «Принять все» (см. window.vecodeConsent в js/main.js).
   analytics: [],
   telegram: null, // TODO: https://t.me/...
+  // Профиль на workspace.ru. Пока null — на сайте кнопки Workspace с пометкой «скоро» (отзывы, «О студии», подвал).
+  workspace: null, // TODO: https://workspace.ru/contractors/...
   // TODO: только реальные профили — Habr, VC, Telegram-канал, Clutch, Behance и т.п.
   sameAs: [],
 

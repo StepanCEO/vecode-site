@@ -191,13 +191,14 @@ export function footer(rel, services, { home = false, updated = SITE.updated } =
         ${SITE.phone ? `<a href="tel:${esc(SITE.phone.replace(/[^+\d]/g, ''))}">${esc(SITE.phone)}</a>` : ''}
         ${SITE.telegram ? `<a href="${esc(SITE.telegram)}" rel="noopener">Telegram</a>` : ''}
         <a href="${r}#contact">Оставить заявку</a>
+        ${SITE.workspace ? `<a href="${esc(SITE.workspace)}" target="_blank" rel="noopener">Мы на Workspace <span aria-hidden="true">↗</span></a>` : '<span class="footer__soon" aria-disabled="true">Мы на Workspace <small>скоро</small></span>'}
       </div>
     </div>
 
     <p class="footer__word" aria-hidden="true">${esc(SITE.wordmark)}</p>
 
     <div class="footer__legal">
-      <p>© <span id="year">${updated.slice(0, 4)}</span> ${esc(SITE.name)}</p>
+      <p>© ${SITE.since && SITE.since !== updated.slice(0, 4) ? `${esc(SITE.since)}–` : ''}<span id="year">${updated.slice(0, 4)}</span> ${esc(SITE.name)}</p>
       <nav class="footer__docs" aria-label="Документы">
         ${LEGAL_PAGES.map((d) => `<a href="${r}${d.slug}/">${esc(d.nav)}</a>`).join('\n        ')}
         <button type="button" class="footer__cookie" data-cookie-settings>Настройки cookie</button>
@@ -639,7 +640,7 @@ ${a.founder ? `
         <div class="founder__text">
           ${a.founder.text.map((t) => `<p>${typo(t)}</p>`).join('\n          ')}
         </div>
-        <p class="reviews__links">${a.founder.links.filter((l) => l.url || l.soon).map((l) => profileLink(l.label, l)).join('\n          ')}</p>
+        <p class="reviews__links">${a.founder.links.filter((l) => l.url || l.workspace).map((l) => profileLink(l.label, l)).join('\n          ')}</p>
       </div>
     </div>
   </section>
@@ -938,9 +939,10 @@ export function clientsTicker(clients) {
 /* ---------------- собственный продукт ---------------- */
 
 /** Блок продукта на главной (между маркерами build:product) */
-// Ссылка на профиль на площадке. Без url, но с soon — неактивная плашка «скоро» (не битая ссылка).
+// Ссылка на профиль на площадке. Пока адреса нет — неактивная плашка «скоро» (не битая ссылка).
 function profileLink(label, x) {
-  if (x.url) return `<a class="link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(label)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+  const url = x.url || (x.workspace ? SITE.workspace : null);
+  if (url) return `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
   return `<span class="link link--soon" aria-disabled="true">${esc(label)} <small>скоро</small></span>`;
 }
 
@@ -950,7 +952,7 @@ export function homeReviews(r) {
         <h2 class="section__title" id="reviews-title" data-reveal>Что говорят <em>клиенты</em>.</h2>
         <div class="section__note" data-reveal>
           <p>${typo(r.note)}</p>
-          <p class="reviews__links">${(r.more || []).filter((x) => x.url || x.soon).map((x) => profileLink(`Отзывы на ${x.name}`, x)).join('\n            ')}</p>
+          <p class="reviews__links">${(r.more || []).filter((x) => x.url || x.workspace).map((x) => profileLink(`Отзывы на ${x.name}`, x)).join('\n            ')}</p>
         </div>
       </div>
       <div class="reviews" role="list">
