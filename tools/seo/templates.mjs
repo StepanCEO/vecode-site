@@ -107,11 +107,9 @@ export function header(rel, { home = false } = {}) {
       <span class="logo__text">${esc(SITE.wordmark)}</span>
     </a>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="${r}o-studii/">О студии</a>
+      <a href="${r}proekty/">Кейсы</a>
       <a href="${r}uslugi/">Услуги</a>
-      <a href="${r}proekty/">Проекты</a>
-      <a href="${r}#process">Процесс</a>
-      <a href="${r}#faq">Вопросы</a>
+      <a href="${r}#brief">Бриф</a>
       <a href="${r}#contact">Контакты</a>
     </nav>
     <div class="header__actions">
@@ -126,12 +124,10 @@ export function header(rel, { home = false } = {}) {
 <!-- Мобильное меню -->
 <div class="menu" id="menu" hidden>
   <nav class="menu__nav" aria-label="Мобильная навигация">
-    <a href="${r}o-studii/"><span>01</span>О студии</a>
+    <a href="${r}proekty/"><span>01</span>Кейсы</a>
     <a href="${r}uslugi/"><span>02</span>Услуги</a>
-    <a href="${r}proekty/"><span>03</span>Проекты</a>
-    <a href="${r}#process"><span>04</span>Процесс</a>
-    <a href="${r}#faq"><span>05</span>Вопросы</a>
-    <a href="${r}#contact"><span>06</span>Контакты</a>
+    <a href="${r}#brief"><span>03</span>Бриф</a>
+    <a href="${r}#contact"><span>04</span>Контакты</a>
   </nav>
   <div class="menu__actions">
     <a class="btn btn--accent" href="${r}#contact">Обсудить проект
@@ -186,7 +182,7 @@ export function footer(rel, services, { home = false, updated = SITE.updated } =
         <a href="${r}proekty/">Портфолио</a>
         <a href="${r}uslugi/">Услуги</a>
         <a href="${r}firstcrm/">FirstCRM</a>
-        <a href="${r}#contact">Заполнить бриф</a>
+        <a href="${r}#brief">Заполнить бриф</a>
         <a href="${r}tender/">Пригласить в&nbsp;тендер</a>
       </nav>
       <div class="footer__col">
