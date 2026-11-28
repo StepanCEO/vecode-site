@@ -925,6 +925,25 @@ export function clientsTicker(clients) {
 /* ---------------- собственный продукт ---------------- */
 
 /** Блок продукта на главной (между маркерами build:product) */
+export function homeReviews(r) {
+  return `    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title" id="reviews-title" data-reveal>Что говорят <em>клиенты</em>.</h2>
+        <p class="section__note" data-reveal>${typo(r.note)}<br><a class="link" href="${esc(r.source.url)}" target="_blank" rel="noopener">Все отзывы на ${esc(r.source.name)} <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="reviews" role="list">
+        ${r.items.map((x) => `<figure class="review${x.accent ? ' review--accent' : ''}" role="listitem" data-reveal>
+          <div class="review__top"><span class="review__quote" aria-hidden="true">“</span><span class="review__src">${x.repeat ? 'повторный заказ · ' : ''}${esc(r.source.name)}</span></div>
+          <blockquote class="review__text"><p>${typo(x.text)}</p></blockquote>
+          <figcaption class="review__by">
+            <span class="review__avatar" aria-hidden="true">${esc(x.name[0].toUpperCase())}</span>
+            <span class="review__who"><b>${esc(x.name)}</b><span>${typo(x.project)}</span></span>
+          </figcaption>
+        </figure>`).join('\n        ')}
+      </div>
+    </div>`;
+}
+
 export function homeProduct(p) {
   return `    <div class="container product-teaser" data-reveal>
       <div class="product-teaser__info">
